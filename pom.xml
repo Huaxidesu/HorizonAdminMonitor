@@ -19,9 +19,9 @@
     </properties>
 
     <!--
-        三个编译期接口都取自本机实际运行的服务端，避免公共仓库版本与实际接口面不一致：
-        bukkit-api-1.7.10.jar 与 bungee-chat.jar 从 Thermos 服务端 jar 中提取，protocollib-3.7.jar
-        取自测试服 plugins 目录。三者均不打进产物，运行期由服务端提供。
+        两个编译期接口都取自本机实际运行的服务端，避免公共仓库版本与实际接口面不一致：
+        bukkit-api-1.7.10.jar 从 Thermos 服务端 jar 中提取，protocollib-3.7.jar 取自
+        测试服 plugins 目录。两者均为 provided，不打进产物。
     -->
     <dependencies>
         <dependency>
@@ -30,13 +30,6 @@
             <version>1.7.10</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/bukkit-api-1.7.10.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>dev.dsmnh.horizon</groupId>
-            <artifactId>bungee-chat</artifactId>
-            <version>1.7.10</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/bungee-chat.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>com.comphenix.protocol</groupId>

@@ -9,12 +9,9 @@ softdepend: [ProtocolLib]
 commands:
   hadmin:
     description: HorizonAdminMonitor admin command.
-    usage: /hadmin reload | /hadmin tp <player>
+    usage: /hadmin reload
 
 permissions:
   horizonadminmonitor.admin:
     description: Use /hadmin reload.
-    default: op
-  horizonadminmonitor.tp:
-    description: Use the teleport button attached to seizure broadcasts.
     default: op

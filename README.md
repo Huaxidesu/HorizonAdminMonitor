@@ -12,7 +12,6 @@ Minecraft 1.7.10 服务端的 Bukkit 插件，把管理员的高权限操作转�
 |---|---|
 | 命令 | `/give`、`/i`、`/gamemode`、`/time`、`/weather`、`/effect`、`/enchant`、`/xp`、`/tp`、`/summon`、`/difficulty`、`/gamerule`、`/op`、`/heal` 等，可在配置中增删 |
 | NEI 作弊面板 | 取物品、治疗、改游戏模式、改附魔（需要 ProtocolLib）；改时间与天气由 NEI 自身向全体广播，默认不重复播报 |
-| 违禁物品没收 | 装 BanItem with NBT 时，玩家被没收违禁物品会全服播报，行末附可点击的 [围观] 按钮传送到现场 |
 
 播报内容为中文描述，例如：
 
@@ -20,7 +19,6 @@ Minecraft 1.7.10 服务端的 Bukkit 插件，把管理员的高权限操作转�
 [红扳手之神] 华溪 给予了 张三 钻石 ×64
 [红扳手之神] 华溪 将 张三 的游戏模式改为 创造模式
 [红扳手之神] 华溪 将时间设为 白天
-[红扳手之神] 张三 在 主世界 被没收了 创造模式容量升级 共 1 件 （该物品已经被禁用） [围观]
 ```
 
 管理员自己仍然看到命令原本的回显，播报是额外增加的。播报对象由 `debug` 决定：
@@ -46,9 +44,8 @@ exclude:
 | 命令 | 权限 | 说明 |
 |---|---|---|
 | `/hadmin reload` | `horizonadminmonitor.admin`（默认 op） | 重新读取 `config.yml` |
-| `/hadmin tp <玩家>` | `horizonadminmonitor.tp`（默认 op） | 传送到指定玩家，供播报的 [围观] 按钮调用 |
 
-不提供查询、调试或名单管理子命令。
+插件只注册这一条命令，不提供查询、调试或名单管理子命令。
 
 ## 4. 部署
 
@@ -56,8 +53,6 @@ exclude:
 2. 安装：把 jar 放入服务端 `plugins/`，重启服务端。
 3. 首次启动生成 `plugins/HorizonAdminMonitor/config.yml`，按需修改后执行 `/hadmin reload`。
 4. NEI 播报需要服务端安装 ProtocolLib；未安装时插件正常加载，仅在控制台提示一次，命令播报不受影响。
-5. 没收播报需要服务端安装 BanItem with NBT；未安装时插件正常加载，控制台提示一次，其余功能不受影响。
-   播报里的 [围观] 按钮使用服务端自带的聊天组件接口，缺失时自动降级为纯文本（按钮文字照常显示，只是不可点击）。
 
 本机测试环境为 `D:\Game\Minecraft\Server\gtnh1\server2`（Crucible 1.7.10，后端 25599）。
 
@@ -85,14 +80,6 @@ extra-commands:                # 追加无专用解析的命令，按通用模�
 nei:
   enabled: true
   give: "&f%actor% &7通过 NEI 取出了 &f%item% &7×&e%amount%"
-
-seizure:                       # 违禁物品没收播报，需要 BanItem with NBT
-  enabled: true
-  template: "&f%player% &7在 &b%world% &7被没收了 &f%item% &7×&e%amount% &8（%reason%&8）"
-  inventory-template: "&f%player% &7在 &b%world% &7被没收了 &f%item% &7共 &e%amount% &7件 &8（%reason%&8）"
-  button: " &b[围观]"           # 行末按钮文字，留空则不发按钮
-  button-hover: "&7点击传送到 &f%player% &7的位置"
-  command: "hadmin tp %player%"  # 点击后执行的命令，不需要前导斜杠
 ```
 
 模板占位符与规则清单见 `doc/程序结构.md`。未知占位符原样保留，便于发现配置错误。

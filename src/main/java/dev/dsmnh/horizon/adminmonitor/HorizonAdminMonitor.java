@@ -16,10 +16,8 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import dev.dsmnh.horizon.adminmonitor.broadcast.Broadcaster;
-import dev.dsmnh.horizon.adminmonitor.command.AdminCommand;
+import dev.dsmnh.horizon.adminmonitor.command.ReloadCommand;
 import dev.dsmnh.horizon.adminmonitor.nei.NeiWatch;
-import dev.dsmnh.horizon.adminmonitor.seizure.BanItemBridge;
-import dev.dsmnh.horizon.adminmonitor.seizure.SeizureWatch;
 import dev.dsmnh.horizon.adminmonitor.rule.RuleTable;
 import dev.dsmnh.horizon.adminmonitor.watch.CommandWatch;
 import dev.dsmnh.horizon.adminmonitor.watch.RemoteCommandWatch;
@@ -49,15 +47,12 @@ public final class HorizonAdminMonitor extends JavaPlugin {
 
         PluginCommand command = getCommand("hadmin");
         if (command != null) {
-            AdminCommand admin = new AdminCommand(this);
-            command.setExecutor(admin);
-            command.setTabCompleter(admin);
+            command.setExecutor(new ReloadCommand(this));
         } else {
-            getLogger().warning("plugin.yml 缺少 hadmin 命令定义，管理命令不可用");
+            getLogger().warning("plugin.yml 缺少 hadmin 命令定义，重载命令不可用");
         }
 
         startNeiWatch();
-        startSeizureWatch();
 
         getLogger().info("已启用：命令播报 " + (config.enabled() ? "开" : "关")
                 + "，调试模式 " + (config.debug() ? "开（执行者可见自己的播报）" : "关")
@@ -168,28 +163,6 @@ public final class HorizonAdminMonitor extends JavaPlugin {
         } catch (IOException ignored) {
             // 关闭失败不影响配置读取
         }
-    }
-
-    /**
-     * 注册没收播报。
-     *
-     * <p>没有 BanItem 时整项功能停用；BanItem 版本不匹配时由 {@link BanItemBridge#create} 记录原因并返回
-     * {@code null}，其余功能不受影响。</p>
-     */
-    private void startSeizureWatch() {
-        if (!config.seizureEnabled()) {
-            return;
-        }
-        if (getServer().getPluginManager().getPlugin("BanItem") == null) {
-            getLogger().info("未安装 BanItem，没收播报停用");
-            return;
-        }
-        BanItemBridge bridge = BanItemBridge.create(this);
-        if (bridge == null) {
-            return;
-        }
-        getServer().getPluginManager().registerEvents(new SeizureWatch(this, bridge), this);
-        getLogger().info("没收播报已启用");
     }
 
     private void startNeiWatch() {
