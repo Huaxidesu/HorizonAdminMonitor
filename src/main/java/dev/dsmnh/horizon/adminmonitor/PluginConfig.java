@@ -48,6 +48,12 @@ public final class PluginConfig {
     private final Set<String> extraCommands;
     private final boolean neiEnabled;
     private final Map<String, String> neiTemplates;
+    private final boolean seizureEnabled;
+    private final String seizureTemplate;
+    private final String seizureInventoryTemplate;
+    private final String seizureButton;
+    private final String seizureButtonHover;
+    private final String seizureCommand;
 
     private PluginConfig(FileConfiguration file) {
         this.enabled = file.getBoolean("enabled", true);
@@ -61,6 +67,14 @@ public final class PluginConfig {
         this.extraCommands = readLowercase(file.getStringList("extra-commands"));
         this.neiEnabled = file.getBoolean("nei.enabled", true);
         this.neiTemplates = readNeiTemplates(file);
+        this.seizureEnabled = file.getBoolean("seizure.enabled", true);
+        this.seizureTemplate = file.getString("seizure.template",
+                "&f%player% &7在 &b%world% &7被没收了 &f%item% &7×&e%amount% &8（%reason%&8）");
+        this.seizureInventoryTemplate = file.getString("seizure.inventory-template",
+                "&f%player% &7在 &b%world% &7被没收了 &f%item% &7共 &e%amount% &7件 &8（%reason%&8）");
+        this.seizureButton = file.getString("seizure.button", "&b[围观]");
+        this.seizureButtonHover = file.getString("seizure.button-hover", "&7点击传送到 &f%player% &7所在位置");
+        this.seizureCommand = file.getString("seizure.command", "hadmin tp %player%");
     }
 
     public static PluginConfig read(FileConfiguration file) {
@@ -108,6 +122,36 @@ public final class PluginConfig {
 
     public boolean neiEnabled() {
         return neiEnabled;
+    }
+
+    /** 是否在 BanItem 没收物品时向全服播报。 */
+    public boolean seizureEnabled() {
+        return seizureEnabled;
+    }
+
+    /** 单件没收的播报模板。 */
+    public String seizureTemplate() {
+        return seizureTemplate;
+    }
+
+    /** 登录与换世界时整包扫描的汇总播报模板。 */
+    public String seizureInventoryTemplate() {
+        return seizureInventoryTemplate;
+    }
+
+    /** 播报末尾按钮的文字。 */
+    public String seizureButton() {
+        return seizureButton;
+    }
+
+    /** 按钮的悬停提示。 */
+    public String seizureButtonHover() {
+        return seizureButtonHover;
+    }
+
+    /** 按钮点击后执行的命令，可含占位符。 */
+    public String seizureCommand() {
+        return seizureCommand;
     }
 
     /** 规则是否启用；配置中未出现的规则按启用处理。 */

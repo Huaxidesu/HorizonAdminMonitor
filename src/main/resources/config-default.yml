@@ -89,3 +89,16 @@ nei:
   # 改时间与切换天气：NEI 自身的提示在部分版本里不会显示，统一由插件播报。
   time: "&f%actor% &7通过 NEI 将时间设为 &e%time%"
   weather: "&f%actor% &7通过 NEI 将天气切换为 &e%weather%"
+
+# BanItem 没收违禁物品时的全服播报。需要服务端安装 BanItem with NBT；
+# 播报末尾附带一个可点击按钮，点击后执行 command 指定的命令。
+# 占位符：%player% %world% %x% %y% %z% %item% %amount% %reason%
+seizure:
+  enabled: true
+  # 单件没收：玩家丢弃、捡起、点击背包、切换手持物品时触发。
+  template: "&f%player% &7在 &b%world% &7被没收了 &f%item% &7×&e%amount% &8（%reason%&8）"
+  # 登录与切换世界时整包扫描，可能一次没收多件，按件汇总。
+  inventory-template: "&f%player% &7在 &b%world% &7被没收了 &f%item% &7共 &e%amount% &7件 &8（%reason%&8）"
+  button: " &b[围观]"
+  button-hover: "&7点击传送到 &f%player% &7的位置"
+  command: "hadmin tp %player%"
