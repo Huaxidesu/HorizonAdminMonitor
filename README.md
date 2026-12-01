@@ -52,7 +52,7 @@ exclude:
 
 ## 4. 部署
 
-1. 构建：双击 `build.bat`，产物为 `target/HorizonAdminMonitor-1.0.0.jar`。
+1. 构建：双击 `build.bat`，产物为 `target/HorizonAdminMonitor-1.1.0.jar`，同时复制一份到 `release/` 作为发行包。
 2. 安装：把 jar 放入服务端 `plugins/`，重启服务端。
 3. 首次启动生成 `plugins/HorizonAdminMonitor/config.yml`，按需修改后执行 `/hadmin reload`。
 4. NEI 播报需要服务端安装 ProtocolLib；未安装时插件正常加载，仅在控制台提示一次，命令播报不受影响。
