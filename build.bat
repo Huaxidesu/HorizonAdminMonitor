@@ -10,7 +10,6 @@ setlocal
 set HERE=%~dp0
 cd /d "%HERE%"
 
-set VERSION=1.1.0
 set API_JAR=%HERE%libs\bukkit-api-1.7.10.jar
 set BUNGEE_JAR=%HERE%libs\bungee-chat.jar
 set PLIB_JAR=%HERE%libs\protocollib-3.7.jar
@@ -27,22 +26,8 @@ echo [构建] mvn clean package
 call mvn -B clean package
 if errorlevel 1 goto fail
 
-rem 发行包：GitHub Release 上传的就是 release 目录下这一份
-set OUT_JAR=%HERE%target\HorizonAdminMonitor-%VERSION%.jar
-if not exist "%OUT_JAR%" (
-    echo [错误] 未找到产物 %OUT_JAR%
-    goto fail
-)
-if not exist "%HERE%release" mkdir "%HERE%release"
-copy /y "%OUT_JAR%" "%HERE%release\HorizonAdminMonitor-%VERSION%.jar" >nul
-if errorlevel 1 (
-    echo [错误] 复制发行包失败
-    goto fail
-)
-
 echo.
-echo 构建完成：%OUT_JAR%
-echo 发行包：%HERE%release\HorizonAdminMonitor-%VERSION%.jar
+echo 构建完成：%HERE%target\HorizonAdminMonitor-1.0.0.jar
 echo 安装位置：服务端 plugins 目录，重启服务端后生效
 goto end
 

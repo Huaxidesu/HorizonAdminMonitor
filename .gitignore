@@ -3,9 +3,6 @@ target/
 libs/*.jar
 tmp/
 
-# 发行包：build.bat 把成品 jar 复制到这里，供 gh release 上传（成品不入库）
-release/
-
 # 本地文档，不入库
 doc/
 
