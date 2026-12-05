@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 
 import dev.dsmnh.horizon.adminmonitor.HorizonAdminMonitor;
 import dev.dsmnh.horizon.adminmonitor.PluginConfig;
+import dev.dsmnh.horizon.adminmonitor.util.CrossServerBroadcast;
 import dev.dsmnh.horizon.adminmonitor.util.Texts;
 
 /** 统一发送播报：替换占位符、加前缀、发给在线玩家与控制台。 */
@@ -38,6 +39,9 @@ public final class Broadcaster {
             }
             online.sendMessage(line);
         }
+        // 同步到其它子服：只发纯文本，接收端统一灰化并加来源服前缀。
+        // 本服已由上面的循环显示，这里不重复发给本服玩家。
+        CrossServerBroadcast.publish(plain);
         Bukkit.getConsoleSender().sendMessage(plain);
         // 控制台发送在部分启动方式下不写入 latest.log，另记一条带标记的审计日志
         plugin.getLogger().info("[播报] " + plain);

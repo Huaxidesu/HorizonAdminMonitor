@@ -44,6 +44,8 @@ public final class HorizonAdminMonitor extends JavaPlugin {
         CommandWatch commandWatch = new CommandWatch(this);
         getServer().getPluginManager().registerEvents(commandWatch, this);
         registerRemoteCommandWatch(commandWatch);
+        // 控制台与 RCON 的 say 不经过任何插件的播报入口，单独挂一个监听同步到其它子服
+        getServer().getPluginManager().registerEvents(new dev.dsmnh.horizon.adminmonitor.listen.ConsoleSayRelay(), this);
 
         PluginCommand command = getCommand("hadmin");
         if (command != null) {
